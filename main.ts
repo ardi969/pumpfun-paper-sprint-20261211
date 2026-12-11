@@ -25,12 +25,13 @@ const MIN_REAL_SOL = 3; // curve must already hold real SOL: established, not a 
 const MAX_REAL_SOL = 65; // stay clear of the completion zone where the curve migrates
 const MIN_TRADES = 40; // enough history that flow statistics mean something
 const FLOW_WINDOW_SLOTS = 1200; // recent-flow lookback
-const MIN_BUY_COUNT = 8;
-const MIN_UNIQUE_BUYERS = 5;
+const MIN_BUY_COUNT = 5;
+const MIN_UNIQUE_BUYERS = 3;
 const MIN_NET_FLOW_SOL = 0.4; // buys minus sells, in SOL, over the window
 const MIN_FLOW_RATIO = 1.6; // buy quote volume / sell quote volume
 const MIN_MOMENTUM = 0.08; // price up at least 8% over the window
-const MAX_MOMENTUM = 1.2; // ...but not more than +120%: no chasing vertical candles
+const MAX_MOMENTUM = 0.32; // ...but not more than +32%: chasing vertical candles was the
+// single biggest loser on the dev window; moderate, steady rises continue better
 const MAX_PULLBACK_FROM_PEAK = 0.12; // price still near its window peak
 
 // ---- sizing --------------------------------------------------------------
@@ -41,14 +42,16 @@ const BUY_SLIPPAGE_BPS = 800;
 const SELL_SLIPPAGE_BPS = 1500;
 
 // ---- exits ---------------------------------------------------------------
-const TAKE_PROFIT = 1.35; // sell everything at +35% estimated value over cost
+const TAKE_PROFIT = 1.55; // sell everything at +55% estimated value over cost;
+// cutting winners at +35% left too much on the table, the trailing stop guards the rest
 const TRAIL_ARM = 1.22; // trailing stop arms once value reached +22%
 const TRAIL_GIVEBACK = 0.82; // ...and fires after giving back to 82% of peak value
-const STOP_LOSS = 0.82; // hard exit at -18% estimated value
+const STOP_LOSS = 0.65; // hard exit at -35% estimated value; a tighter stop shook
+// the bot out of ordinary bonding-curve noise that later recovered
 const MAX_HOLD_SLOTS = 6000; // time stop
 const STALE_HOLD_SLOTS = 2500; // earlier time stop when the trade went nowhere
 const STALE_VALUE = 1.05;
-const REENTRY_COOLDOWN_SLOTS = 4000;
+const REENTRY_COOLDOWN_SLOTS = 2500;
 const MAX_ENTRIES_PER_MINT = 2;
 const FEE_FRACTION = 0.0125; // protocol + creator fee estimate for valuing a sell
 
