@@ -30,7 +30,7 @@ const MIN_UNIQUE_BUYERS = 3;
 const MIN_NET_FLOW_SOL = 0.4; // buys minus sells, in SOL, over the window
 const MIN_FLOW_RATIO = 1.6; // buy quote volume / sell quote volume
 const MIN_MOMENTUM = 0.08; // price up at least 8% over the window
-const MAX_MOMENTUM = 0.32; // ...but not more than +32%: chasing vertical candles was the
+const MAX_MOMENTUM = 0.35; // ...but not more than +35%: chasing vertical candles was the
 // single biggest loser on the dev window; moderate, steady rises continue better
 const MAX_PULLBACK_FROM_PEAK = 0.12; // price still near its window peak
 
